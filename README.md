@@ -236,11 +236,4 @@ The application is fully responsive and works on:
 5. Submit a pull request
 
 
-
-For additional support, contact:
-- Email: ciaancybertech@gmail.com
-- Email: hr@ciaancybertech.com
-
----
-
-**Note**: This is a demo project created for the CIAAN Cyber Tech Full Stack Development Internship application. The application demonstrates modern web development practices and full-stack implementation skills. 
+ 
