@@ -21,14 +21,15 @@ const Profile = () => {
   }, [user?.id]);
 
   const fetchUserPosts = async () => {
-    try {
-      const res = await axios.get(`/api/users/posts/${user.id}`);
-      setUserPosts(res.data);
-    } catch (error) {
-      console.error('Error fetching user posts:', error);
-      toast.error('Failed to load your posts');
-    }
-  };
+  try {
+    const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/users/posts/${user.id}`);
+    setUserPosts(res.data);
+  } catch (error) {
+    console.error('Error fetching user posts:', error);
+    toast.error('Failed to load your posts');
+  }
+};
+
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });

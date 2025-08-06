@@ -20,14 +20,15 @@ const Home = () => {
   }, [isAuthenticated]);
 
   const fetchPosts = async () => {
-    try {
-      const res = await axios.get('/api/posts');
-      setPosts(res.data);
-    } catch (error) {
-      console.error('Error fetching posts:', error);
-      toast.error('Failed to load posts');
-    }
-  };
+  try {
+    const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/posts`);
+    setPosts(res.data);
+  } catch (error) {
+    console.error('Error fetching posts:', error);
+    toast.error('Failed to load posts');
+  }
+};
+
 
   const fetchSuggestedUsers = async () => {
     try {

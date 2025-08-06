@@ -19,8 +19,8 @@ const UserProfile = () => {
     try {
       setLoading(true);
       const [userRes, postsRes] = await Promise.all([
-        axios.get(`/api/users/profile/${id}`),
-        axios.get(`/api/users/posts/${id}`)
+        axios.get(`${process.env.REACT_APP_API_URL}/api/users/profile/${id}`),
+        axios.get(`${process.env.REACT_APP_API_URL}/api/users/posts/${id}`)
       ]);
       setUser(userRes.data);
       setUserPosts(postsRes.data);
