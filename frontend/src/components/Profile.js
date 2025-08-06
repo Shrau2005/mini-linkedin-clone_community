@@ -182,12 +182,12 @@ const Profile = () => {
             <FaUsers />
             My Posts
           </h3>
-          {userPosts.length === 0 ? (
+          {Array.isArray(userPosts) && userPosts.length === 0 ? (
             <div className="card text-center">
               <p className="text-muted">You haven't created any posts yet.</p>
             </div>
           ) : (
-            userPosts.map(post => (
+            (Array.isArray(userPosts) ? userPosts : []).map(post => (
               <div key={post._id} className="card mb-3">
                 <div className="d-flex justify-between align-center mb-3">
                   <div className="text-muted" style={{ fontSize: '14px', display: 'flex', alignItems: 'center', gap: '5px' }}>

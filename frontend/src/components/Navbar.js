@@ -106,7 +106,7 @@ const Navbar = () => {
                 overflowY: 'auto',
                 padding: '8px 0'
               }}>
-                {searchResults.map((result, idx) => (
+                {Array.isArray(searchResults) && searchResults.map((result, idx) => (
                   <div
                     key={result._id + idx}
                     onClick={() => handleResultClick(result)}

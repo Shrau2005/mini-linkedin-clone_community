@@ -22,12 +22,21 @@ const Home = () => {
   const fetchPosts = async () => {
   try {
     const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/posts`);
-    setPosts(res.data);
+    console.log("Fetched posts:", res.data);
+
+    // ✅ FIX: Ensure posts is always an array
+    const postsData = Array.isArray(res.data.posts) ? res.data.posts : [];
+    setPosts(postsData);
   } catch (error) {
     console.error('Error fetching posts:', error);
     toast.error('Failed to load posts');
+    setPosts([]); // fallback to empty array on error
   }
 };
+
+
+
+
 
 
   const fetchSuggestedUsers = async () => {
@@ -146,12 +155,12 @@ const Home = () => {
             <FaUsers />
             Recent Posts
           </h2>
-          {posts.length === 0 ? (
+          {Array.isArray(posts) && posts.length === 0 ? (
             <div className="card text-center">
               <p className="text-muted">No posts yet. Be the first to share something!</p>
             </div>
           ) : (
-            posts.map(post => (
+            (Array.isArray(posts) ? posts : []).map(post => (
               <div key={post._id} className="card mb-3">
                 <div className="d-flex justify-between align-center mb-3">
                   <div className="d-flex align-center gap-2">
@@ -202,10 +211,10 @@ const Home = () => {
                 </div>
 
                 {/* Comments Section */}
-                {post.comments && post.comments.length > 0 && (
+                {Array.isArray(post.comments) && post.comments.length > 0 && (
                   <div style={{ marginTop: '15px', paddingTop: '15px', borderTop: '1px solid #eee' }}>
                     <h6 style={{ marginBottom: '10px', color: '#0077b5' }}>Comments</h6>
-                    {post.comments.map(comment => (
+                    {(Array.isArray(post.comments) ? post.comments : []).map(comment => (
                       <div key={comment._id} style={{ marginBottom: '10px', padding: '10px', backgroundColor: '#f8f9fa', borderRadius: '5px' }}>
                         <div className="d-flex align-center gap-2 mb-2">
                           <span className="avatar" style={{ width: 24, height: 24, fontSize: '10px' }}>{getInitials(comment.user?.name)}</span>
@@ -255,10 +264,10 @@ const Home = () => {
             <FaConnectdevelop />
             People You May Know
           </h3>
-          {suggestedUsers.length === 0 ? (
+          {Array.isArray(suggestedUsers) && suggestedUsers.length === 0 ? (
             <p className="text-muted" style={{ fontSize: '14px' }}>No suggestions available</p>
           ) : (
-            suggestedUsers.map(suggestedUser => (
+            (Array.isArray(suggestedUsers) ? suggestedUsers : []).map(suggestedUser => (
               <div key={suggestedUser._id} style={{ 
                 padding: '12px', 
                 border: '1px solid #e0e0e0', 
