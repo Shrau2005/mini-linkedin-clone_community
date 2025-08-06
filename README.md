@@ -235,29 +235,5 @@ The application is fully responsive and works on:
 4. Test thoroughly
 5. Submit a pull request
 
-## 📄 License
 
-This project is licensed under the MIT License.
-
-## 👨‍💻 Author
-
-**CIAAN Cyber Tech Candidate**
-- Email: ciaancybertech@gmail.com
-- Company: CIAAN Cyber Tech Pvt Ltd
-
-## 🆘 Support
-
-If you encounter any issues or have questions:
-
-1. Check the console for error messages
-2. Ensure MongoDB is running
-3. Verify all environment variables are set correctly
-4. Check that all dependencies are installed
-
-For additional support, contact:
-- Email: ciaancybertech@gmail.com
-- Email: hr@ciaancybertech.com
-
----
-
-**Note**: This is a demo project created for the CIAAN Cyber Tech Full Stack Development Internship application. The application demonstrates modern web development practices and full-stack implementation skills. 
+ 
